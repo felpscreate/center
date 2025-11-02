@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerador de Página de Links – Felps Design (v3)</title>
+  <style>
+    :root{ --bg:#0f1115; --panel:#161a22; --muted:#9aa4b2; --text:#e6e8ec; --brand:#7c5cff; --accent:#00dbde; }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#0f1115 0%,#0b0d12 100%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+    header{padding:24px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #222}
+    header .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--accent))}
+    header h1{font-size:18px;margin:0}
+    main{display:grid;gap:20px;padding:20px;grid-template-columns:540px 1fr}
+    @media (max-width:1200px){main{grid-template-columns:1fr}}
+    .card{background:var(--panel);border:1px solid #232838;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+    .card .hd{padding:16px 18px;border-bottom:1px dashed #2b3142;font-weight:700}
+    .card .bd{padding:18px}
+    label{font-weight:600;display:block;margin:14px 0 6px}
+    input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2a3142;background:#0e121a;color:var(--text);outline:none}
+    input::placeholder,textarea::placeholder{color:#778199}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .muted{color:var(--muted);font-size:13px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid #2f3650;background:#121624;color:#fff;cursor:pointer;font-weight:700}
+    .btn.primary{background:var(--brand);border-color:transparent}
+    .btn:active{transform:translateY(1px)}
+    .stack{display:flex;gap:10px;flex-wrap:wrap}
+    pre{background:#0b0f16;border:1px solid #243049;color:#d9e1ee;border-radius:12px;padding:14px;max-height:520px;overflow:auto}
+    iframe{width:100%;height:620px;border:1px solid #243049;border-radius:12px;background:#fff}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #2a3142;border-radius:999px;background:#0e121a}
+    .grid{display:grid;gap:12px}
+    .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .chip{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #2a3142;border-radius:12px;background:#0e121a}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"></div>
+    <h1>Gerador de Página de Links – Felps Design (v3)</h1>
+  </header>
+
+  <main>
+    <section class="card" id="form-card">
+      <div class="hd">Dados do Cliente</div>
+      <div class="bd grid">
+        <div class="row">
+          <div>
+            <label for="nome">Nome do cliente</label>
+            <input id="nome" placeholder="Ex.: RMarley Barber" />
+          </div>
+          <div>
+            <label for="ramo">Tipo de negócio</label>
+            <input id="ramo" placeholder="Ex.: Barbearia / Lancheria / Clínica / Bebidas" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="slogan">Slogan / Descrição curta</label>
+            <input id="slogan" placeholder="Ex.: Estilo que marca desde 2018" />
+          </div>
+          <div>
+            <label for="ano">Ano de fundação (opcional)</label>
+            <input id="ano" placeholder="Ex.: 2018" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="logo">URL do logo</label>
+            <input id="logo" placeholder="https://.../logo.png" />
+          </div>
+          <div>
+            <label for="fundo">Fundo (URL de imagem ou cor #hex)</label>
+            <input id="fundo" placeholder="https://.../fundo.jpg ou #0f1115" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="cor">Cor principal</label>
+            <input id="cor" placeholder="#b12a1c" />
+          </div>
+          <div>
+            <label for="corTexto">Cor do texto (opcional)</label>
+            <input id="corTexto" placeholder="#ffffff" />
+          </div>
+        </div>
+
+        <div class="hd" style="margin-top:8px">Contato & Local</div>
+        <div class="bd" style="padding:0 18px 18px">
+          <div class="row">
+            <div>
+              <label for="instagram">Link do Instagram</label>
+              <input id="instagram" placeholder="https://instagram.com/seuusuario" />
+            </div>
+            <div>
+              <label for="whatsapp">WhatsApp (número ou link)</label>
+              <input id="whatsapp" placeholder="5599999999999 ou https://wa.me/5599999999999" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="endereco">Endereço (texto)</label>
+              <input id="endereco" placeholder="Rua X, 123 – Bairro – Cidade/UF" />
+            </div>
+            <div>
+              <label for="horarios">Horários</label>
+              <input id="horarios" placeholder="Seg–Sáb 10h–20h; Dom 16h–20h" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="maps">Link Google Maps (Como chegar)</label>
+              <input id="maps" placeholder="https://maps.google.com/?q=..." />
+            </div>
+            <div>
+              <label for="agenda">Agenda (Calendly/Google Agenda/Trinks)</label>
+              <input id="agenda" placeholder="https://calendly.com/..., https://agendamento..." />
+            </div>
+          </div>
+          <div>
+            <input id="useAgenda" type="checkbox" />
+            <label for="useAgenda">Incluir botão de agenda</label>
+            <div class="row">
+              <div>
+                <label for="agendaLabel">Texto do botão de agenda</label>
+                <input id="agendaLabel" placeholder="Agende seu horário" />
+              </div>
+              <div>
+                <input id="useSvg" type="checkbox" />
+                <label for="useSvg">Usar ícones SVG (ao invés de emojis)</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hd" style="margin-top:8px">Redes Sociais (habilite as que deseja exibir)</div>
+        <div class="bd" style="padding:0">
+          <div class="cols-3" style="padding: 0 18px 18px">
+            <div class="chip"><input id="useInstagram" type="checkbox" checked> <label for="useInstagram">Instagram</label></div>
+            <div class="chip"><input id="useTikTok" type="checkbox"> <label for="useTikTok">TikTok</label></div>
+            <div class="chip"><input id="useFacebook" type="checkbox"> <label for="useFacebook">Facebook</label></div>
+            <div class="chip"><input id="useThreads" type="checkbox"> <label for="useThreads">Threads</label></div>
+            <div class="chip"><input id="useYouTube" type="checkbox"> <label for="useYouTube">YouTube</label></div>
+            <div class="chip"><input id="useTelegram" type="checkbox"> <label for="useTelegram">Telegram</label></div>
+            <div class="chip"><input id="useLinkedIn" type="checkbox"> <label for="useLinkedIn">LinkedIn</label></div>
+          </div>
+          <div class="cols-2" style="padding: 0 18px 18px">
+            <div>
+              <label for="tiktok">TikTok URL</label>
+              <input id="tiktok" placeholder="https://www.tiktok.com/@usuario" />
+            </div>
+            <div>
+              <label for="facebook">Facebook URL</label>
+              <input id="facebook" placeholder="https://facebook.com/pagina" />
+            </div>
+            <div>
+              <label for="threads">Threads URL</label>
+              <input id="threads" placeholder="https://www.threads.net/@usuario" />
+            </div>
+            <div>
+              <label for="youtube">YouTube URL</label>
+              <input id="youtube" placeholder="https://youtube.com/@canal" />
+            </div>
+            <div>
+              <label for="telegram">Telegram URL</label>
+              <input id="telegram" placeholder="https://t.me/canal" />
+            </div>
+            <div>
+              <label for="linkedin">LinkedIn URL</label>
+              <input id="linkedin" placeholder="https://linkedin.com/company/empresa" />
+            </div>
+          </div>
+        </div>
+
+        <div class="hd" style="margin-top:8px">Delivery (opcional – habilite conforme o negócio)</div>
+        <div class="bd" style="padding:0">
+          <div class="cols-3" style="padding: 0 18px 18px">
+            <div class="chip"><input id="useIfood" type="checkbox"> <label for="useIfood">iFood</label></div>
+            <div class="chip"><input id="useAiqfome" type="checkbox"> <label for="useAiqfome">Aiqfome</label></div>
+            <div class="chip"><input id="useRappi" type="checkbox"> <label for="useRappi">Rappi</label></div>
+            <div class="chip"><input id="useUberEats" type="checkbox"> <label for="useUberEats">Uber Eats</label></div>
+          </div>
+          <div class="cols-2" style="padding: 0 18px 18px">
+            <div>
+              <label for="ifood">Link iFood</label>
+              <input id="ifood" placeholder="https://www.ifood.com.br/delivery/..." />
+            </div>
+            <div>
+              <label for="aiqfome">Link Aiqfome</label>
+              <input id="aiqfome" placeholder="https://aiqfome.com/..." />
+            </div>
+            <div>
+              <label for="rappi">Link Rappi</label>
+              <input id="rappi" placeholder="https://www.rappi.com.br/..." />
+            </div>
+            <div>
+              <label for="ubereats">Link Uber Eats</label>
+              <input id="ubereats" placeholder="https://www.ubereats.com/..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="hd" style="margin-top:8px">SEO & Mídias Sociais</div>
+        <div class="bd" style="padding:0 18px 18px">
+          <div class="row">
+            <div>
+              <label for="favicon">Favicon (URL .ico/.png)</label>
+              <input id="favicon" placeholder="https://.../favicon.png" />
+            </div>
+            <div>
+              <input id="useThemeToggle" type="checkbox" />
+              <label for="useThemeToggle">Incluir alternância de tema claro/escuro na página gerada</label>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="ogTitle">Open Graph Title</label>
+              <input id="ogTitle" placeholder="Título para compartilhamento" />
+            </div>
+            <div>
+              <label for="ogDesc">Open Graph Description</label>
+              <input id="ogDesc" placeholder="Descrição curta para WhatsApp/Instagram" />
+            </div>
+          </div>
+          <div>
+            <label for="ogImage">Open Graph Image (1200x630)</label>
+            <input id="ogImage" placeholder="https://.../capa.jpg" />
+          </div>
+        </div>
+
+        <div class="hd" style="margin-top:8px">Analytics / Pixel (opcional)</div>
+        <div class="bd" style="padding:0 18px 18px">
+          <label for="analytics">Cole aqui seu script (GA4, Meta Pixel, etc.)</label>
+          <textarea id="analytics" rows="6" placeholder="<script>/* seu código */</script>"></textarea>
+          <p class="muted">Esse código será inserido ao final do <code>&lt;head&gt;</code> do HTML gerado.</p>
+        </div>
+
+        <div class="stack">
+          <button class="btn primary" id="gerar">⚡ Gerar index.html</button>
+          <button class="btn" id="baixar" disabled>⬇️ Baixar index.html</button>
+          <button class="btn" id="gerarCardapio">🍽️ Gerar cardapio.html</button>
+          <button class="btn" id="baixarCardapio" disabled>⬇️ Baixar cardapio.html</button>
+          <span class="pill muted">Dica: se marcar TikTok e deixar o link vazio, o botão não aparece. 😉</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="hd">Código HTML Gerado (index.html)</div>
+      <div class="bd">
+        <pre id="saida" class="muted">Preencha os campos e clique em "Gerar index.html"…</pre>
+      </div>
+    </section>
+
+    <section class="card" style="grid-column: 1 / -1">
+      <div class="hd">Pré-visualização</div>
+      <div class="bd">
+        <iframe id="preview"></iframe>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="hd">Código HTML Gerado (cardapio.html)</div>
+      <div class="bd">
+        <pre id="saidaCardapio" class="muted">Clique em "Gerar cardapio.html" para criar um modelo padronizado de cardápio.</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Felps Design – Gerador de Página de Links. Use livremente com seus clientes.
+  </footer>
+
+  <script>
+    const el = (id)=>document.getElementById(id);
+
+    function ensureUrl(u){
+      if(!u) return "";
+      if(/^https?:\/\//i.test(u)) return u;
+      if(u.startsWith('wa.me/')||u.startsWith('instagram.com/')||u.startsWith('maps.google.')||u.startsWith('t.me/')) return 'https://'+u;
+      if(u.includes('.')||u.startsWith('/')) return 'https://'+u.replace(/^\/+/, '');
+      return u; // texto simples
+    }
+
+    function buildWhatsAppLink(val){
+      if(!val) return '';
+      const clean = (val+"").replace(/\D/g,'');
+      if(clean.length >= 11) return 'https://wa.me/'+clean;
+      return ensureUrl(val);
+    }
+
+    function escapeHtml(s){
+      return (s||'').toString().replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    }
+
+    function makeBackgroundCSS(bg){
+      if(!bg) return "background: url('fundo.png') center/cover no-repeat fixed;";
+      if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(bg)) return `background:${bg};`;
+      return `background: url('${bg}') center center / cover no-repeat fixed;`;
+    }
+
+    function metaTagIf(name, content){
+      if(!content) return '';
+      return `\n  <meta property="${name}" content="${escapeHtml(content)}">`;
+    }
+
+    function linkIf(rel, href){
+      if(!href) return '';
+      return `\n  <link rel="${rel}" href="${escapeHtml(href)}">`;
+    }
+
+    function icon(name, color){
+      if(!el('useSvg').checked) return '';
+      const c = color || '#111827';
+      const map = {
+        instagram: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><rect x="2" y="2" width="20" height="20" rx="5" stroke="${c}" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="${c}" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="${c}"/></svg>`,
+        whatsapp: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><path d="M20.5 13.5A8.5 8.5 0 1 1 12 4a8.5 8.5 0 0 1 8.5 9.5Z" stroke="${c}" stroke-width="2"/><path d="M8.5 18.5l-2.5.5.5-2.5" stroke="${c}" stroke-width="2" stroke-linecap="round"/><path d="M9 9c0 3 3 6 6 6l1.5-1.2" stroke="${c}" stroke-width="2" stroke-linecap="round"/></svg>`,
+        location: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z" stroke="${c}" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="${c}" stroke-width="2"/></svg>`,
+        menu: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><path d="M4 6h16M4 12h16M4 18h16" stroke="${c}" stroke-width="2" stroke-linecap="round"/></svg>`,
+        star: `<svg width="18" height="18" viewBox="0 0 24 24" fill="${c}" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>`,
+        tiktok: `<svg width="18" height="18" viewBox="0 0 24 24" fill="${c}" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><path d="M14 3v5.5A5.5 5.5 0 1 1 8.5 14H11a3 3 0 1 0 3-3V3z"/></svg>`,
+        facebook:`<svg width="18" height="18" viewBox="0 0 24 24" fill="${c}" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v3H8v3h3v6h3v-6h3l1-3h-4V9c0-.6.4-1 1-1z"/></svg>`,
+        threads:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><path d="M12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2Z" stroke="${c}" stroke-width="2"/><path d="M9 9c1.5-1.5 5-1.6 6 1-.5 4-6 2-6 0 0-2 3-2 3 0 0 2-3 2-3 4 0 2 3 3 5 2" stroke="${c}" stroke-width="2"/></svg>`,
+        youtube:`<svg width="18" height="18" viewBox="0 0 24 24" fill="${c}" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><path d="M22 12s0-4-1-5-3-1-9-1-8 0-9 1-1 5-1 5 0 4 1 5 3 1 9 1 8 0 9-1 1-5 1-5Zm-12 3V9l6 3-6 3Z"/></svg>`,
+        telegram:`<svg width="18" height="18" viewBox="0 0 24 24" fill="${c}" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><path d="M21 3 3 10l6 2 2 6 3-4 4-11Z"/></svg>`,
+        linkedin:`<svg width="18" height="18" viewBox="0 0 24 24" fill="${c}" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><path d="M6 9h3v9H6V9Zm1.5-5A1.5 1.5 0 1 1 6 5.5 1.5 1.5 0 0 1 7.5 4ZM11 9h3v1.5c.6-1 1.7-1.7 3-1.7 2.2 0 4 1.8 4 4V18h-3v-4c0-1-.8-1.8-1.8-1.8S14 13 14 14v4h-3V9Z"/></svg>`,
+        calendar:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><rect x="3" y="4" width="18" height="17" rx="2" stroke="${c}" stroke-width="2"/><path d="M8 2v4M16 2v4M3 10h18" stroke="${c}" stroke-width="2"/></svg>`
+      };
+      return map[name] || '';
+    }
+
+    function socialButton(label, url, emoji, svgName, color){
+      if(!url) return '';
+      const useSVG = el('useSvg').checked;
+      const iconHtml = useSVG ? icon(svgName, color) : emoji;
+      return `\n  <a class="link" href="${url}" target="_blank">${iconHtml ? iconHtml+" \u00A0" : ''}${emoji && !useSVG ? emoji+" " : ''}${label}</a>`;
+    }
+
+    function gerarIndex(){
+      const nome = el('nome').value.trim()||'[NOME DO CLIENTE]';
+      const ramo = el('ramo').value.trim();
+      const slogan = el('slogan').value.trim();
+      const ano = el('ano').value.trim();
+      const logo = ensureUrl(el('logo').value.trim()) || 'Logo.png';
+      const fundo = el('fundo').value.trim();
+      const cor = el('cor').value.trim() || '#b12a1c';
+      const corTexto = el('corTexto').value.trim() || '#ffffff';
+
+      const instagram = ensureUrl(el('instagram').value.trim());
+      const whatsapp = buildWhatsAppLink(el('whatsapp').value.trim());
+      const endereco = el('endereco').value.trim();
+      const horarios = el('horarios').value.trim();
+      const maps = ensureUrl(el('maps').value.trim());
+      const agendaURL = ensureUrl(el('agenda').value.trim());
+      const useAgenda = el('useAgenda').checked;
+      const agendaLabel = el('agendaLabel').value.trim() || 'Agende seu horário';
+
+      const cardapio = ensureUrl(el('cardapio')?.value?.trim() || '');
+      const promos = ensureUrl(el('promos')?.value?.trim() || '');
+      const assinatura = el('assinatura')?.value?.trim() || 'Felps Design';
+
+      const tiktok = ensureUrl(el('tiktok').value.trim());
+      const facebook = ensureUrl(el('facebook').value.trim());
+      const threads = ensureUrl(el('threads').value.trim());
+      const youtube = ensureUrl(el('youtube').value.trim());
+      const telegram = ensureUrl(el('telegram').value.trim());
+      const linkedin = ensureUrl(el('linkedin').value.trim());
+
+      const ifood = ensureUrl(el('ifood').value.trim());
+      const aiqfome = ensureUrl(el('aiqfome').value.trim());
+      const rappi = ensureUrl(el('rappi').value.trim());
+      const ubereats = ensureUrl(el('ubereats').value.trim());
+
+      const favicon = ensureUrl(el('favicon').value.trim());
+      const ogTitle = el('ogTitle').value.trim() || nome;
+      const ogDesc = el('ogDesc').value.trim() || slogan || `${nome} ${ramo?'- '+ramo:''}`;
+      const ogImage = ensureUrl(el('ogImage').value.trim());
+      const includeThemeToggle = el('useThemeToggle').checked;
+      const analytics = el('analytics').value || '';
+
+      const bgCSS = makeBackgroundCSS(fundo);
+
+      let links = '';
+      if(el('useInstagram').checked && instagram) links += socialButton('Instagram', instagram, '📸', 'instagram');
+      if(whatsapp) links += socialButton('WhatsApp', whatsapp, '💬', 'whatsapp');
+      if(maps) links += socialButton('Como chegar', maps, '🗺️', 'location');
+      if(cardapio) links += socialButton('Ver Cardápio Completo', cardapio, '🍽️', 'menu');
+      if(promos) links += socialButton('Promoções', promos, '⭐', 'star');
+      if(el('useTikTok').checked && tiktok) links += socialButton('TikTok', tiktok, '🎵', 'tiktok');
+      if(el('useFacebook').checked && facebook) links += socialButton('Facebook', facebook, '📘', 'facebook');
+      if(el('useThreads').checked && threads) links += socialButton('Threads', threads, '🧵', 'threads');
+      if(el('useYouTube').checked && youtube) links += socialButton('YouTube', youtube, '▶️', 'youtube');
+      if(el('useTelegram').checked && telegram) links += socialButton('Telegram', telegram, '✈️', 'telegram');
+      if(el('useLinkedIn').checked && linkedin) links += socialButton('LinkedIn', linkedin, '💼', 'linkedin');
+      if(useAgenda && agendaURL) links += socialButton(agendaLabel, agendaURL, '📅', 'calendar');
+      if(el('useIfood').checked && ifood) links += socialButton('Peça no iFood', ifood, '🍔', 'menu');
+      if(el('useAiqfome').checked && aiqfome) links += socialButton('Peça no Aiqfome', aiqfome, '🍟', 'menu');
+      if(el('useRappi').checked && rappi) links += socialButton('Peça no Rappi', rappi, '🛵', 'menu');
+      if(el('useUberEats').checked && ubereats) links += socialButton('Peça no Uber Eats', ubereats, '🚗', 'menu');
+
+      const headExtras = (
+        linkIf('icon', favicon) +
+        metaTagIf('og:title', ogTitle) +
+        metaTagIf('og:description', ogDesc) +
+        metaTagIf('og:image', ogImage) +
+        metaTagIf('og:type', 'website') +
+        metaTagIf('og:locale', 'pt_BR')
+      );
+
+      const themeToggleCSS = includeThemeToggle ? `
+    :root{--bgPage:#10131a;--txt:#f1f3f7;}
+    .light{--bgPage:#ffffff;--txt:#111827}
+    body{background:var(--bgPage);color:var(--txt)}
+    .theme-toggle{position:fixed;top:16px;right:16px;background:transparent;border:1px solid rgba(255,255,255,.3);color:inherit;padding:8px 12px;border-radius:999px;cursor:pointer}
+      `: '';
+
+      const themeToggleJS = includeThemeToggle ? `\n  <button class="theme-toggle" onclick="document.body.classList.toggle('light')">Alternar tema</button>` : '';
+
+      const infoBlock = (endereco || horarios) ? `\n  <div style="max-width:480px;margin:8px 0 18px;opacity:.95">\n    ${endereco?`<p style=\"margin:6px 0\">📍 Endereço: ${escapeHtml(endereco)}</p>`:''}\n    ${horarios?`<p style=\"margin:6px 0\">🕑 Horários: ${escapeHtml(horarios)}</p>`:''}\n  </div>` : '';
+
+      const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(nome)} | Links</title>${headExtras}
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    body{
+      font-family:'Poppins',sans-serif;
+      ${bgCSS}
+      color:${corTexto};
+      display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;padding:40px 20px;text-align:center;position:relative
+    }
+    body::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:0}
+    *{position:relative;z-index:1}
+    img{width:120px;height:120px;border-radius:50%;margin-bottom:15px;border:3px solid ${corTexto};object-fit:cover}
+    h1{margin:6px 0 8px;font-size:1.9rem}
+    p{font-size:1rem;margin-bottom:12px;color:#e4e7ee}
+    a.link{display:block;background:rgba(255,255,255,.92);color:${cor};font-weight:700;padding:14px;border-radius:30px;margin:10px 0;width:90%;max-width:440px;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.25);transition:.25s}
+    a.link:hover{background:${cor};color:#fff;transform:translateY(-3px)}
+    footer{margin-top:40px;font-size:.9rem;color:#d0d6e1}
+    ${themeToggleCSS}
+  </style>
+  ${analytics}
+</head>
+<body>
+  ${themeToggleJS}
+  <img src="${logo}" alt="Logo ${escapeHtml(nome)}">
+  <h1>${escapeHtml(nome)}</h1>
+  <p>${escapeHtml([slogan, ano?`Desde ${ano}`:'', ramo].filter(Boolean).join(' • '))}</p>
+  ${infoBlock}
+  <p style="margin-top:8px">Confira nossos links!</p>
+  ${links}
+  <footer>© 2025 ${escapeHtml(assinatura)} | Criado com 💻 por ${escapeHtml(assinatura)}</footer>
+</body>
+</html>`;
+
+      el('saida').textContent = html;
+      const blob = new Blob([html], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      el('preview').src = url;
+      const btn = el('baixar');
+      btn.disabled = false;
+      btn.onclick = ()=>{ const a = document.createElement('a'); a.href = url; a.download = 'index.html'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500); };
+    }
+
+    function gerarCardapio(){
+      const nome = el('nome').value.trim()||'[NOME DO CLIENTE]';
+      const cor = el('cor').value.trim() || '#b12a1c';
+      const corTexto = el('corTexto').value.trim() || '#111827';
+      const logo = ensureUrl(el('logo').value.trim()) || 'Logo.png';
+      const ogTitle = `${nome} | Cardápio`;
+      const ogDesc = `Confira o cardápio completo de ${nome}`;
+
+      const tpl = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${ogTitle}</title>
+  <meta property="og:title" content="${escapeHtml(ogTitle)}">
+  <meta property="og:description" content="${escapeHtml(ogDesc)}">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+    :root{--brand:${cor};--txt:${corTexto}}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#fafafa;color:var(--txt)}
+    header{display:flex;gap:12px;align-items:center;padding:18px 16px;border-bottom:1px solid #eee;background:#fff;position:sticky;top:0}
+    header img{width:40px;height:40px;border-radius:10px;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+    header h1{font-size:18px;margin:0}
+    main{max-width:900px;margin:20px auto;padding:0 16px}
+    .cat{margin:20px 0}
+    .cat h2{font-size:20px;margin:0 0 8px;color:#111}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:720px){.grid{grid-template-columns:1fr}}
+    .item{background:#fff;border:1px solid #eee;border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:6px}
+    .item .title{font-weight:800}
+    .item .desc{font-size:13px;color:#666}
+    .item .price{font-weight:800;color:var(--brand)}
+    footer{padding:26px 16px;color:#777;text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="${logo}" alt="Logo ${escapeHtml(nome)}"/>
+    <h1>Cardápio – ${escapeHtml(nome)}</h1>
+  </header>
+  <main>
+    <div class="cat">
+      <h2>Clássicos</h2>
+      <div class="grid">
+        <div class="item"><div><div class="title">Item 1</div><div class="desc">Descrição breve do item</div></div><div class="price">R$ 00,00</div></div>
+        <div class="item"><div><div class="title">Item 2</div><div class="desc">Descrição breve do item</div></div><div class="price">R$ 00,00</div></div>
+      </div>
+    </div>
+    <div class="cat">
+      <h2>Especiais</h2>
+      <div class="grid">
+        <div class="item"><div><div class="title">Item 3</div><div class="desc">Descrição breve do item</div></div><div class="price">R$ 00,00</div></div>
+        <div class="item"><div><div class="title">Item 4</div><div class="desc">Descrição breve do item</div></div><div class="price">R$ 00,00</div></div>
+      </div>
+    </div>
+  </main>
+  <footer>© 2025 ${escapeHtml(nome)} – Cardápio</footer>
+</body>
+</html>`;
+
+      el('saidaCardapio').textContent = tpl;
+      const blob = new Blob([tpl], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const btn = el('baixarCardapio');
+      btn.disabled = false;
+      btn.onclick = ()=>{ const a = document.createElement('a'); a.href = url; a.download = 'cardapio.html'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500); };
+    }
+
+    document.getElementById('gerar').addEventListener('click', gerarIndex);
+    document.getElementById('gerarCardapio').addEventListener('click', gerarCardapio);
+  </script>
+</body>
+</html>
